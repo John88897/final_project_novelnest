@@ -50,3 +50,5 @@ class ReaderService {
         .toList();
   }
 }
+List<StorySession> readingHistory(Reader reader) =>
+    reader.sessions.values.toList();
