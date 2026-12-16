@@ -1,6 +1,8 @@
 import '../model/interactiveStory.dart';
 import '../model/library.dart';
 import 'exceptions.dart';
+import '../model/storySection.dart';
+import '../model/choice.dart';
 
 /// US-1: browse and search interactive stories.
 class LibraryService {
@@ -24,3 +26,21 @@ class LibraryService {
     return story;
   }
 }
+
+  InteractiveStory doorStory= InteractiveStory(
+    id: 's1',
+    title: 'The Door',
+    startSectionId: 'start',
+    sections: [
+      StorySection(
+        id: 'start',
+        text: 'A door.',
+        choices: const [Choice('Open it', 'good'), Choice('Walk away', 'bad')],
+      ),
+      StorySection(id: 'good', text: 'Treasure! The end.'),
+      StorySection(id: 'bad', text: 'Boring. The end.'),
+    ],
+  );
+
+  Library library = Library([doorStory]);
+
