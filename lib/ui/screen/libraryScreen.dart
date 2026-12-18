@@ -28,6 +28,14 @@ class Libraryscreen extends StatefulWidget {
 class _LibraryscreenState extends State<Libraryscreen> {
   String storySelected = "Not selected";
 
+  int _selectedIndex = 0;
+
+  void navigateBottomBar(int value){
+    setState(() {
+      _selectedIndex= value;
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
@@ -126,9 +134,21 @@ class _LibraryscreenState extends State<Libraryscreen> {
                   );
                 },
               ),
+              
             ],
           ),
         ),
+
+        bottomNavigationBar: BottomNavigationBar(
+          currentIndex: _selectedIndex,
+          onTap: navigateBottomBar,
+            type : BottomNavigationBarType.fixed,
+          items: [
+          BottomNavigationBarItem(icon: Icon(Icons.book), label: "Read"),
+          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
+          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: "Favorite"),
+          
+        ]),
       ),
     );
   }
