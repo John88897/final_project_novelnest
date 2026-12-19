@@ -3,6 +3,7 @@ import 'package:flutter/widgets.dart';
 
 // import the screen widget
 import './ui/screen/libraryScreen.dart';
+import './ui/screen/homeshell.dart';
 
 //import the service
 import './service/library_service.dart';
@@ -11,5 +12,10 @@ import './service/library_service.dart';
 LibraryService libraryService = LibraryService(library);
 
 void main() {
-  runApp(Libraryscreen(libraryService: libraryService,));
+  runApp(
+    MaterialApp(
+      debugShowCheckedModeBanner: false,
+      home: HomeShell(libraryService),
+    )
+  );
 }

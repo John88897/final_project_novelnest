@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 
 import './../../model/interactiveStory.dart';
 
+import '../widget/appButtomNavigation.dart';
+
 const Color primaryBackgroundColor = Color.fromARGB(128, 244, 67, 54);
 
 // widget structure
@@ -17,7 +19,7 @@ const Color primaryBackgroundColor = Color.fromARGB(128, 244, 67, 54);
 // └── AppBottomNavigation (Home, Favorites, History)
 
 class Libraryscreen extends StatefulWidget {
-  const new({super.key, required this.libraryService});
+  const Libraryscreen({super.key, required this.libraryService});
 
   final LibraryService libraryService;
 
@@ -28,24 +30,9 @@ class Libraryscreen extends StatefulWidget {
 class _LibraryscreenState extends State<Libraryscreen> {
   String storySelected = "Not selected";
 
-  int _selectedIndex = 0;
-
-  void navigateBottomBar(int value){
-    setState(() {
-      _selectedIndex= value;
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: Scaffold(
-        appBar: AppBar(
-          title: Text("Welcome to Novel Nest"),
-          backgroundColor: primaryBackgroundColor,
-        ),
-
-        body: Padding(
+    return Padding(
           padding: const EdgeInsets.all(8.0),
           child: ListView(
             children: [
@@ -128,7 +115,6 @@ class _LibraryscreenState extends State<Libraryscreen> {
                             trailing: Icon(Icons.favorite),
                           ),
                         )
-
                       ],
                     ),
                   );
@@ -137,19 +123,7 @@ class _LibraryscreenState extends State<Libraryscreen> {
               
             ],
           ),
-        ),
-
-        bottomNavigationBar: BottomNavigationBar(
-          currentIndex: _selectedIndex,
-          onTap: navigateBottomBar,
-            type : BottomNavigationBarType.fixed,
-          items: [
-          BottomNavigationBarItem(icon: Icon(Icons.book), label: "Read"),
-          BottomNavigationBarItem(icon: Icon(Icons.home), label: "Home"),
-          BottomNavigationBarItem(icon: Icon(Icons.favorite), label: "Favorite"),
-          
-        ]),
-      ),
-    );
+        );
   }
 }
+
