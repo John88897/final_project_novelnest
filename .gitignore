@@ -1,3 +1,13 @@
 # https://dart.dev/tools/private-files
 # Created by `dart pub`
+
+# Flutter generated files
+/build/
+
+# Dart generated files
 .dart_tool/
+.packages
+
+# IDE files
+.idea/
+.vscode/
