@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import './../../model/interactiveStory.dart';
 
-import '../widget/appButtomNavigation.dart';
+import '../widget/storyTile.dart';
 
 const Color primaryBackgroundColor = Color.fromARGB(128, 244, 67, 54);
 
@@ -33,97 +33,74 @@ class _LibraryscreenState extends State<Libraryscreen> {
   @override
   Widget build(BuildContext context) {
     return Padding(
-          padding: const EdgeInsets.all(8.0),
-          child: ListView(
-            children: [
-              SearchAnchor(
-                builder: (context, controller) => SearchBar(
-                  controller: controller,
-                  leading: Icon(Icons.search),
+      padding: const EdgeInsets.all(8.0),
+      child: ListView(
+        children: [
+          SearchAnchor(
+            builder: (context, controller) => SearchBar(
+              controller: controller,
+              leading: Icon(Icons.search),
 
-                  hintText: "Harry Potter",
+              hintText: "Harry Potter",
 
-                  backgroundColor: WidgetStateProperty.all(
-                    Color.fromARGB(255, 255, 230, 230),
-                  ),
-
-                  onTap: () {
-                    if (!controller.isOpen) {
-                      controller.openView();
-                    }
-                  },
-                  onChanged: (_) {
-                    if (!controller.isOpen) {
-                      controller.openView();
-                    }
-                  },
-                ),
-
-                suggestionsBuilder: (context, controller) {
-                  final results = widget.libraryService.search(controller.text);
-
-                  return results
-                      .map(
-                        (result) => ListTile(
-                          leading: Icon(Icons.book),
-                          title: Text(result.title),
-
-                          onTap: () {
-                            controller.closeView(result.title);
-                            setState(() {
-                              storySelected = result.title;
-                            });
-                          },
-                        ),
-                      )
-                      .toList();
-                },
+              backgroundColor: WidgetStateProperty.all(
+                Color.fromARGB(255, 255, 230, 230),
               ),
 
-              Text(storySelected),
+              onTap: () {
+                if (!controller.isOpen) {
+                  controller.openView();
+                }
+              },
+              onChanged: (_) {
+                if (!controller.isOpen) {
+                  controller.openView();
+                }
+              },
+            ),
 
-              GridView.builder(
-                shrinkWrap: true,
+            suggestionsBuilder: (context, controller) {
+              final results = widget.libraryService.search(controller.text);
 
-                physics: const NeverScrollableScrollPhysics(),
+              return results
+                  .map(
+                    (result) => ListTile(
+                      leading: Icon(Icons.book),
+                      title: Text(result.title),
 
-                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 3,
-                crossAxisSpacing: 5,
-                mainAxisSpacing: 8,
-                childAspectRatio: 0.8),
-                itemCount: libraryService.library.stories.length,
-                itemBuilder: (context, index){
-                  final story = libraryService.library.stories[index];
-                  return Card(
-                    color: const Color.fromARGB(146, 255, 239, 212),
-                    child: Column(
-                      children: [
-                        Expanded(
-                          flex: 2,
-                          child: Container(
-                            width: double.infinity,
-                            decoration: BoxDecoration(
-                              color: const Color.fromARGB(255, 255, 242, 203)
-                            ),
-                            child: Center(child: Text("Picture of the story")),
-                          ),
-                        ),
-                        Expanded(
-                          flex: 1,
-                          child: ListTile(
-                            leading: Text(libraryService.library.stories[index].title),
-                            trailing: Icon(Icons.favorite),
-                          ),
-                        )
-                      ],
+                      onTap: () {
+                        controller.closeView(result.title);
+                        setState(() {
+                          storySelected = result.title;
+                        });
+                      },
                     ),
-                  );
-                },
-              ),
-              
-            ],
+                  )
+                  .toList();
+            },
           ),
-        );
+
+          Text(storySelected),
+
+          GridView.builder(
+            shrinkWrap: true,
+
+            physics: const NeverScrollableScrollPhysics(),
+
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: 3,
+              crossAxisSpacing: 5,
+              mainAxisSpacing: 8,
+              childAspectRatio: 0.8,
+            ),
+            itemCount: widget.libraryService.library.stories.length,
+            itemBuilder: (context, index) {
+              final story = widget.libraryService.library.stories[index];
+              return StoryTile(story: story);
+            },
+          ),
+        ],
+      ),
+    );
   }
 }
-
