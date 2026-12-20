@@ -44,7 +44,8 @@ class _HomeShellState extends State<HomeShell> {
 
       body: IndexedStack(index: currentIndex, children: screens,),
 
-      bottomNavigationBar: AppBottomNavigation(navigateBottomBar: navigateBottomBar, selectedIndex: currentIndex),
+      bottomNavigationBar: AppBottomNavigation(currentIndex: currentIndex, onSelected: (i) => setState(() => currentIndex = i ),
+    )
     );
   }
 }
