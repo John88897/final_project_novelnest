@@ -3,6 +3,8 @@ import 'package:final_project_novelnest/service/library_service.dart';
 import 'package:flutter/material.dart';
 
 import './../../model/interactiveStory.dart';
+import './../../model/reader.dart';
+import './../../service/reader_service.dart';
 
 import '../widget/storyTile.dart';
 
@@ -19,9 +21,11 @@ const Color primaryBackgroundColor = Color.fromARGB(128, 244, 67, 54);
 // └── AppBottomNavigation (Home, Favorites, History)
 
 class Libraryscreen extends StatefulWidget {
-  const Libraryscreen({super.key, required this.libraryService});
+  const Libraryscreen({super.key, required this.libraryService, required this.reader, required this.readerService});
 
   final LibraryService libraryService;
+  final Reader reader;
+  final ReaderService readerService;
 
   @override
   State<Libraryscreen> createState() => _LibraryscreenState();

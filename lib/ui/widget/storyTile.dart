@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import './../../model/interactiveStory.dart';
+import './favoriteButton.dart';
 
 class StoryTile extends StatelessWidget {
   const StoryTile({super.key, required this.story});

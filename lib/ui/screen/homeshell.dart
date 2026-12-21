@@ -1,5 +1,7 @@
 import 'package:final_project_novelnest/main.dart';
+import 'package:final_project_novelnest/service/reader_service.dart';
 import "package:flutter/material.dart";
+import './../../model/reader.dart';
 
 import './../../service/library_service.dart';
 
@@ -10,9 +12,11 @@ import './readingHistoryScreen.dart';
 import './../widget/appButtomNavigation.dart';
 
 class HomeShell extends StatefulWidget {
-  const HomeShell(this.libraryService, {super.key});
+  const HomeShell(this.libraryService, {super.key, required this.readerService, required this.reader});
 
   final LibraryService libraryService;
+  final ReaderService readerService;
+  final Reader reader;
 
   @override
   State<HomeShell> createState() => _HomeShellState();
@@ -24,9 +28,9 @@ class _HomeShellState extends State<HomeShell> {
 
   final List<String> title = ["Story", "My favorite", "History"];
 
-  final List<Widget> screens = [Libraryscreen(libraryService: libraryService),
+  final List<Widget> screens = [Libraryscreen(libraryService: libraryService, reader: reader, readerService: readerService,), 
+  Favoritesscreen(readerService: ReaderService(libraryService),),
   Readinghistoryscreen(),
-  Favoritesscreen()
   ];
 
 
