@@ -1,21 +1,25 @@
+import 'package:final_project_novelnest/service/library_service.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-
-// import the screen widget
-import './ui/screen/libraryScreen.dart';
-import './ui/screen/homeshell.dart';
-
-//import the service
-import './service/library_service.dart';
-
-//create service
-LibraryService libraryService = LibraryService(library);
+import 'package:go_router/go_router.dart';
+import 'package:final_project_novelnest/router.dart';
 
 void main() {
-  runApp(
-    MaterialApp(
+  final libraryService = LibraryService(library);
+  runApp(NovelNestApp(libraryService: libraryService));
+}
+
+class NovelNestApp extends StatelessWidget {
+  NovelNestApp({super.key, required this.libraryService});
+  final LibraryService libraryService;
+
+  @override
+  Widget build(BuildContext context) {
+    final router = createRoute(libraryService);
+    return MaterialApp.router(
+      title: 'NovelNest',
       debugShowCheckedModeBanner: false,
-      home: HomeShell(libraryService),
-    )
-  );
+      theme: ThemeData(useMaterial3: true, colorSchemeSeed: Colors.indigo),
+      routerConfig: router,
+    );
+  }
 }
