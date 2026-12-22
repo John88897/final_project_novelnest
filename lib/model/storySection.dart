@@ -1,5 +1,4 @@
 import 'choice.dart';
-import 'choice.dart';
 
 /// One section of an interactive story. An ending has no choices.
 class StorySection {
