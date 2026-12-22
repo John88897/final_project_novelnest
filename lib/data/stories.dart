@@ -1,4 +1,4 @@
-import 'package:final_project_novelnest/model/choice.dart';
+import 'package:final_project_novelnest/model/choiceSection.dart';
 import 'package:final_project_novelnest/model/interactiveStory.dart';
 import 'package:final_project_novelnest/model/storySection.dart';
 
