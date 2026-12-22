@@ -34,6 +34,17 @@ class Libraryscreen extends StatefulWidget {
 class _LibraryscreenState extends State<Libraryscreen> {
   String storySelected = "Not selected";
 
+  void onHeartTapped(bool isFavorite, String storyId){
+    setState(() {
+      if(isFavorite){
+        widget.readerService.removeFavorite(reader, storyId);
+      }
+      else{
+        widget.readerService.addFavorite(reader, storyId);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     return Padding(
@@ -100,7 +111,10 @@ class _LibraryscreenState extends State<Libraryscreen> {
             itemCount: widget.libraryService.library.stories.length,
             itemBuilder: (context, index) {
               final story = widget.libraryService.library.stories[index];
-              return StoryTile(story: story);
+              final isFavorite = widget.reader.favoriteStoryIds.contains(story.id);
+              return StoryTile(story: story, isFavorite: isFavorite, onToggleFavorite: (){
+                onHeartTapped(isFavorite, story.id);
+              },);
             },
           ),
         ],
