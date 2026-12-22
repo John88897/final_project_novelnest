@@ -4,19 +4,25 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:final_project_novelnest/router.dart';
 import './data/stories.dart';
+import "./service/reader_service.dart";
+import './model/reader.dart';
 
 void main() {
   final libraryService = LibraryService(Library(sampleStories()));
-  runApp(NovelNestApp(libraryService: libraryService));
+  final ReaderService readerService = ReaderService(libraryService);
+  final Reader reader = Reader("Sreyka");
+  runApp(NovelNestApp(libraryService: libraryService, readerService: readerService, reader: reader,));
 }
 
 class NovelNestApp extends StatelessWidget {
-  NovelNestApp({super.key, required this.libraryService});
+  NovelNestApp({super.key, required this.libraryService, required this.readerService, required this.reader});
   final LibraryService libraryService;
+  final ReaderService readerService;
+  final Reader reader;
 
   @override
   Widget build(BuildContext context) {
-    final router = createRoute(libraryService);
+    final router = createRoute(libraryService, readerService, reader);
     return MaterialApp.router(
       title: 'NovelNest',
       debugShowCheckedModeBanner: false,

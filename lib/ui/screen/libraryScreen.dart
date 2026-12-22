@@ -37,10 +37,10 @@ class _LibraryscreenState extends State<Libraryscreen> {
   void onHeartTapped(bool isFavorite, String storyId){
     setState(() {
       if(isFavorite){
-        widget.readerService.removeFavorite(reader, storyId);
+        widget.readerService.removeFavorite(widget.reader, storyId);
       }
       else{
-        widget.readerService.addFavorite(reader, storyId);
+        widget.readerService.addFavorite(widget.reader, storyId);
       }
     });
   }

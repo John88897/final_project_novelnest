@@ -1,6 +1,7 @@
 import 'package:final_project_novelnest/model/storySection.dart';
 import 'package:final_project_novelnest/model/storySession.dart';
 import 'package:final_project_novelnest/service/library_service.dart';
+import 'package:final_project_novelnest/service/reader_service.dart';
 import 'package:final_project_novelnest/ui/screen/endingScreen.dart';
 import 'package:final_project_novelnest/ui/screen/favoritesScreen.dart';
 import 'package:final_project_novelnest/ui/screen/homeshell.dart';
@@ -8,8 +9,9 @@ import 'package:final_project_novelnest/ui/screen/libraryScreen.dart';
 import 'package:final_project_novelnest/ui/screen/readingHistoryScreen.dart';
 import 'package:final_project_novelnest/ui/screen/storyReaderScreen.dart';
 import 'package:go_router/go_router.dart';
+import './model/reader.dart';
 
-GoRouter createRoute(LibraryService libraryService) {
+GoRouter createRoute(LibraryService libraryService, ReaderService readerService, Reader reader) {
   return GoRouter(
     initialLocation: 'library',
     routes: [
@@ -22,7 +24,7 @@ GoRouter createRoute(LibraryService libraryService) {
               GoRoute(
                 path: '/library',
                 builder: (context, state) =>
-                      Libraryscreen(libraryService: libraryService),
+                      Libraryscreen(libraryService: libraryService, readerService: readerService, reader: reader,),
               ),
             ],
           ),
@@ -30,7 +32,7 @@ GoRouter createRoute(LibraryService libraryService) {
             routes: [
               GoRoute(
                 path: '/favorte',
-                builder: (context, state) => const Favoritesscreen(),
+                builder: (context, state) => Favoritesscreen(readerService: readerService,),
               ),
             ],
           ),
