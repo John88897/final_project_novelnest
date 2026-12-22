@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:test/test.dart';
 
-import 'package:final_project_novelnest/model/choice.dart';
+import 'package:final_project_novelnest/model/choiceSection.dart';
 import 'package:final_project_novelnest/model/interactiveStory.dart';
 import 'package:final_project_novelnest/model/library.dart';
 import 'package:final_project_novelnest/model/reader.dart';
