@@ -1,10 +1,12 @@
+import 'package:final_project_novelnest/model/library.dart';
 import 'package:final_project_novelnest/service/library_service.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:final_project_novelnest/router.dart';
+import './data/stories.dart';
 
 void main() {
-  final libraryService = LibraryService(library);
+  final libraryService = LibraryService(Library(sampleStories()));
   runApp(NovelNestApp(libraryService: libraryService));
 }
 

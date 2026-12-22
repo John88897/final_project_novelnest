@@ -20,7 +20,7 @@ GoRouter createRoute(LibraryService libraryService) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: 'library',
+                path: '/library',
                 builder: (context, state) =>
                       Libraryscreen(libraryService: libraryService),
               ),
@@ -37,7 +37,7 @@ GoRouter createRoute(LibraryService libraryService) {
           StatefulShellBranch(
             routes: [
               GoRoute(
-                path: 'history',
+                path: '/history',
                 builder: (context, state) => const Readinghistoryscreen(),
               ),
             ],
