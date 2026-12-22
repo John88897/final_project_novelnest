@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 
 import './../../model/interactiveStory.dart';
+import './favoriteButton.dart';
 
 class StoryTile extends StatelessWidget {
-  const StoryTile({super.key, required this.story});
+  const StoryTile({super.key, required this.story, required this.isFavorite, required this.onToggleFavorite});
 
   final InteractiveStory story;
+  final bool isFavorite;
+  final VoidCallback onToggleFavorite;
 
   @override
   Widget build(BuildContext context) {
@@ -37,7 +40,7 @@ class StoryTile extends StatelessWidget {
                       overflow: TextOverflow.ellipsis,
                     ),
                   ),
-                  const Icon(Icons.favorite),
+                  FavoriteButton(isFavorite: isFavorite, onToggleFavorite: onToggleFavorite),
                 ],
               ),
             ),

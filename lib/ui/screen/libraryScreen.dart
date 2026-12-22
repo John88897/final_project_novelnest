@@ -3,6 +3,8 @@ import 'package:final_project_novelnest/service/library_service.dart';
 import 'package:flutter/material.dart';
 
 import './../../model/interactiveStory.dart';
+import './../../model/reader.dart';
+import './../../service/reader_service.dart';
 
 import '../widget/storyTile.dart';
 
@@ -19,9 +21,11 @@ const Color primaryBackgroundColor = Color.fromARGB(128, 244, 67, 54);
 // └── AppBottomNavigation (Home, Favorites, History)
 
 class Libraryscreen extends StatefulWidget {
-  const Libraryscreen({super.key, required this.libraryService});
+  const Libraryscreen({super.key, required this.libraryService, required this.reader, required this.readerService});
 
   final LibraryService libraryService;
+  final Reader reader;
+  final ReaderService readerService;
 
   @override
   State<Libraryscreen> createState() => _LibraryscreenState();
@@ -29,6 +33,17 @@ class Libraryscreen extends StatefulWidget {
 
 class _LibraryscreenState extends State<Libraryscreen> {
   String storySelected = "Not selected";
+
+  void onHeartTapped(bool isFavorite, String storyId){
+    setState(() {
+      if(isFavorite){
+        widget.readerService.removeFavorite(reader, storyId);
+      }
+      else{
+        widget.readerService.addFavorite(reader, storyId);
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -96,7 +111,10 @@ class _LibraryscreenState extends State<Libraryscreen> {
             itemCount: widget.libraryService.library.stories.length,
             itemBuilder: (context, index) {
               final story = widget.libraryService.library.stories[index];
-              return StoryTile(story: story);
+              final isFavorite = widget.reader.favoriteStoryIds.contains(story.id);
+              return StoryTile(story: story, isFavorite: isFavorite, onToggleFavorite: (){
+                onHeartTapped(isFavorite, story.id);
+              },);
             },
           ),
         ],
