@@ -1,10 +1,129 @@
 import 'package:flutter/material.dart';
 
-class Readinghistoryscreen extends StatelessWidget {
-  const new({super.key});
+import './../widget/storyTile.dart';
+import './../../model/reader.dart';
+import './../../service/reader_service.dart';
+
+class Readinghistoryscreen extends StatefulWidget {
+  Readinghistoryscreen({
+    super.key,
+    required this.readerService,
+    required this.reader,
+  });
+
+  final ReaderService readerService;
+  final Reader reader;
+
+  @override
+  State<Readinghistoryscreen> createState() => _FavoritesscreenState();
+}
+
+class _FavoritesscreenState extends State<Readinghistoryscreen> {
+  void onHeartTapped(String storyId) {
+    setState(() {
+      widget.readerService.removeFavorite(widget.reader, storyId);
+    });
+  }
+
+ @override
+  void initState() {
+    super.initState();
+    widget.readerService.addListener(_refresh);
+  }
+
+  void _refresh() {
+  setState(() {});
+}
+
+@override
+void dispose() {
+  widget.readerService.removeListener(_refresh);
+  super.dispose();
+}
 
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+      print("Favorite IDs: ${widget.reader.favoriteStoryIds}");
+
+  print("All stories: ${widget.readerService.libraryService.library.stories.length}");
+    return ListView(
+      children: [
+        SearchAnchor(
+          builder: (context, controller) => SearchBar(
+            controller: controller,
+            leading: Icon(Icons.search),
+
+            hintText: "Harry Potter",
+
+            backgroundColor: WidgetStateProperty.all(
+              Color.fromARGB(255, 255, 230, 230),
+            ),
+
+            onTap: () {
+              if (!controller.isOpen) {
+                controller.openView();
+              }
+            },
+            onChanged: (_) {
+              if (!controller.isOpen) {
+                controller.openView();
+              }
+            },
+          ),
+
+          suggestionsBuilder: (context, controller) {
+            final results = widget.readerService.libraryService.search(
+              controller.text,
+            );
+
+            final favoriteResult = results.where((results)=>widget.reader.favoriteStoryIds.contains(results.id)).toList();
+
+            return favoriteResult
+                .map(
+                  (result) => ListTile(
+                    leading: Icon(Icons.book),
+                    title: Text(result.title),
+
+                    onTap: () {
+                      controller.closeView(result.title);
+                    },
+                  ),
+                )
+                .toList();
+          },
+        ),
+
+        SizedBox(height: 20,),
+
+        GridView.builder(
+          shrinkWrap: true,
+
+          physics: const NeverScrollableScrollPhysics(),
+
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+            crossAxisCount: 3,
+            crossAxisSpacing: 5,
+            mainAxisSpacing: 8,
+            childAspectRatio: 0.8,
+          ),
+          itemCount: widget.reader.favoriteStoryIds.length,
+          itemBuilder: (context, index) {
+            final story = widget.readerService.libraryService.library.stories
+                .where(
+                  (story) => widget.reader.favoriteStoryIds.contains(story.id),
+                )
+                .toList();
+              final favoriteStory = story[index];
+            return StoryTile(
+              story: favoriteStory,
+              isFavorite: true,
+              onToggleFavorite: () {
+                onHeartTapped(favoriteStory.id);
+              },
+            );
+          },
+        ),
+      ],
+    );
   }
 }

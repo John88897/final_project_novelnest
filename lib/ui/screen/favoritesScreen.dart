@@ -44,9 +44,6 @@ void dispose() {
 
   @override
   Widget build(BuildContext context) {
-      print("Favorite IDs: ${widget.reader.favoriteStoryIds}");
-
-  print("All stories: ${widget.readerService.libraryService.library.stories.length}");
     return ListView(
       children: [
         SearchAnchor(
@@ -77,7 +74,9 @@ void dispose() {
               controller.text,
             );
 
-            return results
+            final favoriteResult = results.where((results)=>widget.reader.favoriteStoryIds.contains(results.id)).toList();
+
+            return favoriteResult
                 .map(
                   (result) => ListTile(
                     leading: Icon(Icons.book),
