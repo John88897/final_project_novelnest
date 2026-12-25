@@ -43,9 +43,8 @@ void dispose() {
 
   @override
   Widget build(BuildContext context) {
-      print("Favorite IDs: ${widget.reader.favoriteStoryIds}");
+    final sessions = widget.reader.sessions.values.toList();
 
-  print("All stories: ${widget.readerService.libraryService.library.stories.length}");
     return ListView(
       children: [
         SearchAnchor(
@@ -106,19 +105,15 @@ void dispose() {
             mainAxisSpacing: 8,
             childAspectRatio: 0.8,
           ),
-          itemCount: widget.reader.favoriteStoryIds.length,
+          itemCount: sessions.length,
           itemBuilder: (context, index) {
-            final story = widget.readerService.libraryService.library.stories
-                .where(
-                  (story) => widget.reader.favoriteStoryIds.contains(story.id),
-                )
-                .toList();
-              final favoriteStory = story[index];
+            final session = sessions[index];
+            final bool isFavorite = widget.reader.favoriteStoryIds.contains(session.story.id);
             return StoryTile(
-              story: favoriteStory,
-              isFavorite: true,
+              story: session.story,
+              isFavorite: isFavorite,
               onToggleFavorite: () {
-                onHeartTapped(favoriteStory.id);
+                onHeartTapped(session.story.id);
               },
             );
           },

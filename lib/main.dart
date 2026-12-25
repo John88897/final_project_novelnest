@@ -6,11 +6,17 @@ import 'package:final_project_novelnest/router.dart';
 import './data/stories.dart';
 import "./service/reader_service.dart";
 import './model/reader.dart';
+import './model/storySession.dart';
+
 
 void main() {
-  final libraryService = LibraryService(Library(sampleStories()));
+  final stories = sampleStories();
+  final libraryService = LibraryService(Library(stories));
   final ReaderService readerService = ReaderService(libraryService);
   final Reader reader = Reader("Sreyka");
+  reader.saveSession(StorySession(stories[0]));
+  reader.saveSession(StorySession(stories[1]));
+
   runApp(NovelNestApp(libraryService: libraryService, readerService: readerService, reader: reader,));
 }
 

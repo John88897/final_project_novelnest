@@ -11,3 +11,8 @@
 # IDE files
 .idea/
 .vscode/
+
+.gradle/
+**/.gradle/
+android/local.properties
+build/
