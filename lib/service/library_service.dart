@@ -2,7 +2,7 @@ import '../model/interactiveStory.dart';
 import '../model/library.dart';
 import 'exceptions.dart';
 import '../model/storySection.dart';
-import '../model/choice.dart';
+import '../model/choiceSection.dart';
 
 /// US-1: browse and search interactive stories.
 class LibraryService {

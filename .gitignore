@@ -16,3 +16,5 @@
 **/.gradle/
 android/local.properties
 build/
+build/
+.dart_tool/

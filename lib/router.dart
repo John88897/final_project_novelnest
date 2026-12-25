@@ -46,7 +46,7 @@ GoRouter createRoute(LibraryService libraryService, ReaderService readerService,
           ),
         ],
       ),
-      GoRoute(path: '/story', builder: (context, state) => Storyreaderscreen()),
+      GoRoute(path: '/story', builder: (context, state) => Storyreaderscreen(session: state.extra as StorySession)),
       GoRoute(
         path: '/ending',
         builder: (context, state) =>
