@@ -11,3 +11,8 @@
 # IDE files
 .idea/
 .vscode/
+
+.gradle/
+**/.gradle/
+build/
+.dart_tool/
