@@ -1,6 +1,7 @@
 import 'package:final_project_novelnest/model/choiceSection.dart';
 import 'package:final_project_novelnest/model/interactiveStory.dart';
 import 'package:final_project_novelnest/model/storySection.dart';
+import 'package:final_project_novelnest/model/storySession.dart';
 
 /// Three small stories so the app has something to read.
 List<InteractiveStory> sampleStories() => [
@@ -132,3 +133,4 @@ List<InteractiveStory> sampleStories() => [
         ],
       ),
     ];
+

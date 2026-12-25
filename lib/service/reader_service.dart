@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+
 import '../model/interactiveStory.dart';
 import '../model/reader.dart';
 import '../model/storySession.dart';
@@ -5,7 +7,7 @@ import 'exceptions.dart';
 import 'library_service.dart';
 
 /// US-2 / US-3: save and resume story progress, manage favorite stories.
-class ReaderService {
+class ReaderService extends ChangeNotifier {
   final LibraryService libraryService;
 
   ReaderService(this.libraryService);
@@ -33,6 +35,7 @@ class ReaderService {
     if (!reader.favoriteStoryIds.add(storyId)) {
       throw ServiceException('Story "$storyId" is already a favorite');
     }
+    notifyListeners();
   }
 
   /// Rule: the story must currently be a favorite.
@@ -40,6 +43,7 @@ class ReaderService {
     if (!reader.favoriteStoryIds.remove(storyId)) {
       throw ServiceException('Story "$storyId" is not a favorite');
     }
+    notifyListeners();
   }
 
   /// The reader's favorite stories (combines Reader and Library data).

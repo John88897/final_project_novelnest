@@ -32,7 +32,7 @@ GoRouter createRoute(LibraryService libraryService, ReaderService readerService,
             routes: [
               GoRoute(
                 path: '/favorte',
-                builder: (context, state) => Favoritesscreen(readerService: readerService,),
+                builder: (context, state) => Favoritesscreen(readerService: readerService, reader: reader,),
               ),
             ],
           ),
@@ -40,7 +40,7 @@ GoRouter createRoute(LibraryService libraryService, ReaderService readerService,
             routes: [
               GoRoute(
                 path: '/history',
-                builder: (context, state) => const Readinghistoryscreen(),
+                builder: (context, state) => Readinghistoryscreen(reader: reader, readerService: readerService,),
               ),
             ],
           ),
