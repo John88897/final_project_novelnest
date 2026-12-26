@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import './../widget/storyTile.dart';
 import './../../model/reader.dart';
@@ -24,6 +25,11 @@ class _FavoritesscreenState extends State<Readinghistoryscreen> {
       widget.readerService.removeFavorite(widget.reader, storyId);
     });
   }
+
+    void tapToReadStory(String storyId) {
+      final session = widget.readerService.resumeStory(widget.reader, storyId);
+      context.push("/story", extra : session);
+    }
 
  @override
   void initState() {
@@ -115,10 +121,14 @@ void dispose() {
               onToggleFavorite: () {
                 onHeartTapped(session.story.id);
               },
+              onTap: (){
+                tapToReadStory(session.story.id);
+              },
             );
           },
         ),
       ],
     );
   }
+
 }

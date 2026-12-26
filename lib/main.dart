@@ -14,8 +14,6 @@ void main() {
   final libraryService = LibraryService(Library(stories));
   final ReaderService readerService = ReaderService(libraryService);
   final Reader reader = Reader("Sreyka");
-  reader.saveSession(StorySession(stories[0]));
-  reader.saveSession(StorySession(stories[1]));
 
   runApp(NovelNestApp(libraryService: libraryService, readerService: readerService, reader: reader,));
 }
