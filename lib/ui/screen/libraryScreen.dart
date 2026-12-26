@@ -56,6 +56,22 @@ class _LibraryscreenState extends State<Libraryscreen> {
         context.push('/story', extra :session);
     }
 
+   @override
+  void initState() {
+    super.initState();
+    widget.readerService.addListener(_refresh);
+  }
+
+  void _refresh() {
+  setState(() {});
+}
+
+@override
+void dispose() {
+  widget.readerService.removeListener(_refresh);
+  super.dispose();
+}
+
   @override
   Widget build(BuildContext context) {
     return Padding(
