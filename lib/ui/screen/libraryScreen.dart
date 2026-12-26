@@ -82,13 +82,13 @@ void dispose() {
             builder: (context, controller) => SearchBar(
               controller: controller,
               leading: Icon(Icons.search),
-
+      
               hintText: "Harry Potter",
-
+      
               backgroundColor: WidgetStateProperty.all(
                 Color.fromARGB(255, 255, 230, 230),
               ),
-
+      
               onTap: () {
                 if (!controller.isOpen) {
                   controller.openView();
@@ -100,16 +100,16 @@ void dispose() {
                 }
               },
             ),
-
+      
             suggestionsBuilder: (context, controller) {
               final results = widget.libraryService.search(controller.text);
-
+      
               return results
                   .map(
                     (result) => ListTile(
                       leading: Icon(Icons.book),
                       title: Text(result.title),
-
+      
                       onTap: () {
                         controller.closeView(result.title);
                         setState(() {
@@ -123,13 +123,26 @@ void dispose() {
                   .toList();
             },
           ),
+      
+          SizedBox(height: 20,),
 
-
+          Padding(
+            padding: const EdgeInsets.fromLTRB(20.0,0,0,8),
+            child: Text(
+              "Library Screen",
+              style: TextStyle(
+                fontSize:20,
+                fontWeight: FontWeight(20),
+              ) ,
+            ),
+          ),
+      
+      
           GridView.builder(
             shrinkWrap: true,
-
+      
             physics: const NeverScrollableScrollPhysics(),
-
+      
             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 3,
               crossAxisSpacing: 5,
