@@ -1,6 +1,7 @@
 import 'package:final_project_novelnest/main.dart';
 import 'package:final_project_novelnest/model/storySession.dart';
 import 'package:final_project_novelnest/service/library_service.dart';
+import 'package:final_project_novelnest/service/story_service.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -53,6 +54,9 @@ class _LibraryscreenState extends State<Libraryscreen> {
 
     void tapToReadStory(String storyId) {
         final StorySession session = widget.readerService.resumeStory(widget.reader, storyId);
+         if (session.isComplete) {
+    StoryService().restart(session);
+  }
         context.push('/story', extra :session);
     }
 
