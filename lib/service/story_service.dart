@@ -3,12 +3,10 @@ import '../model/storySection.dart';
 import '../model/storySession.dart';
 import 'exceptions.dart';
 
-/// US-4: play an interactive story and reach different endings.
 class StoryService {
   StorySession start(InteractiveStory story) => StorySession(story);
 
-  /// Follows the choice at [choiceIndex] in the current section.
-  /// Rules: story not finished, choice exists, target section exists.
+  // story not finished, choice exists, target section exists
   StorySection choose(StorySession session, int choiceIndex) {
     if (session.isComplete) {
       throw ServiceException('Story is already complete');
@@ -26,7 +24,7 @@ class StoryService {
     return session.currentSection;
   }
 
-  /// Restart from the beginning.
+  // Restart from the beginning.
   void restart(StorySession session) {
     session.currentSectionId = session.story.startSectionId;
     session.path

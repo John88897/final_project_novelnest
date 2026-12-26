@@ -25,7 +25,7 @@ class Endingscreen extends StatelessWidget {
             label: 'Read again',
             onPressed: () {
               StoryService().restart(session);
-              context.pushReplacementNamed('/story', extra: session);
+              context.pushReplacement('/story', extra: session);
             },
           ),
           const SizedBox(height: 12),
