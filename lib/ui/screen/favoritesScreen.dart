@@ -27,29 +27,30 @@ class _FavoritesscreenState extends State<Favoritesscreen> {
     });
   }
 
-    void tapToReadStory(String storyId) {
-      final session = widget.readerService.resumeStory(widget.reader, storyId);
-      context.push("/story", extra: session);
-    }
+  void tapToReadStory(String storyId) {
+    final session = widget.readerService.resumeStory(widget.reader, storyId);
+    context.push("/story", extra: session);
+  }
 
- @override
+  @override
   void initState() {
     super.initState();
     widget.readerService.addListener(_refresh);
   }
 
   void _refresh() {
-  setState(() {});
-}
+    setState(() {});
+  }
 
-@override
-void dispose() {
-  widget.readerService.removeListener(_refresh);
-  super.dispose();
-}
+  @override
+  void dispose() {
+    widget.readerService.removeListener(_refresh);
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
+    String storyId;
     return ListView(
       children: [
         SearchAnchor(
@@ -80,7 +81,12 @@ void dispose() {
               controller.text,
             );
 
-            final favoriteResult = results.where((results)=>widget.reader.favoriteStoryIds.contains(results.id)).toList();
+            final favoriteResult = results
+                .where(
+                  (results) =>
+                      widget.reader.favoriteStoryIds.contains(results.id),
+                )
+                .toList();
 
             return favoriteResult
                 .map(
@@ -90,6 +96,14 @@ void dispose() {
 
                     onTap: () {
                       controller.closeView(result.title);
+                      setState(() {
+                        storyId = result.id;
+                        final session = widget.readerService.resumeStory(
+                          widget.reader,
+                          storyId,
+                        );
+                        context.push("/story", extra: session);
+                      });
                     },
                   ),
                 )
@@ -97,7 +111,7 @@ void dispose() {
           },
         ),
 
-        SizedBox(height: 20,),
+        SizedBox(height: 20),
 
         GridView.builder(
           shrinkWrap: true,
@@ -117,14 +131,14 @@ void dispose() {
                   (story) => widget.reader.favoriteStoryIds.contains(story.id),
                 )
                 .toList();
-              final favoriteStory = story[index];
+            final favoriteStory = story[index];
             return StoryTile(
               story: favoriteStory,
               isFavorite: true,
               onToggleFavorite: () {
                 onHeartTapped(favoriteStory.id);
               },
-              onTap: (){
+              onTap: () {
                 tapToReadStory(favoriteStory.id);
               },
             );

@@ -50,6 +50,7 @@ void dispose() {
   @override
   Widget build(BuildContext context) {
     final sessions = widget.reader.sessions.values.toList();
+    String storyId ;
 
     return ListView(
       children: [
@@ -91,6 +92,14 @@ void dispose() {
 
                     onTap: () {
                       controller.closeView(result.title);
+                                            setState(() {
+                        storyId = result.id;
+                        final session = widget.readerService.resumeStory(
+                          widget.reader,
+                          storyId,
+                        );
+                        context.push("/story", extra: session);
+                      });
                     },
                   ),
                 )

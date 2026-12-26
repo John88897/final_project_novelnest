@@ -39,7 +39,7 @@ class Libraryscreen extends StatefulWidget {
 }
 
 class _LibraryscreenState extends State<Libraryscreen> {
-  String storySelected = "Not selected";
+  String storyId = "";
 
   void onHeartTapped(bool isFavorite, String storyId) {
     setState(() {
@@ -113,7 +113,9 @@ void dispose() {
                       onTap: () {
                         controller.closeView(result.title);
                         setState(() {
-                          storySelected = result.title;
+                          storyId = result.id;
+                          final session = widget.readerService.resumeStory(widget.reader, storyId);
+                          context.push("/story", extra: session);
                         });
                       },
                     ),
@@ -122,7 +124,6 @@ void dispose() {
             },
           ),
 
-          Text(storySelected),
 
           GridView.builder(
             shrinkWrap: true,
