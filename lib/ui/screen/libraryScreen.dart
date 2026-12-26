@@ -1,6 +1,8 @@
 import 'package:final_project_novelnest/main.dart';
+import 'package:final_project_novelnest/model/storySession.dart';
 import 'package:final_project_novelnest/service/library_service.dart';
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import './../../model/interactiveStory.dart';
 import './../../model/reader.dart';
@@ -21,7 +23,12 @@ const Color primaryBackgroundColor = Color.fromARGB(128, 244, 67, 54);
 // └── AppBottomNavigation (Home, Favorites, History)
 
 class Libraryscreen extends StatefulWidget {
-  const Libraryscreen({super.key, required this.libraryService, required this.reader, required this.readerService});
+  const Libraryscreen({
+    super.key,
+    required this.libraryService,
+    required this.reader,
+    required this.readerService,
+  });
 
   final LibraryService libraryService;
   final Reader reader;
@@ -34,16 +41,20 @@ class Libraryscreen extends StatefulWidget {
 class _LibraryscreenState extends State<Libraryscreen> {
   String storySelected = "Not selected";
 
-  void onHeartTapped(bool isFavorite, String storyId){
+  void onHeartTapped(bool isFavorite, String storyId) {
     setState(() {
-      if(isFavorite){
+      if (isFavorite) {
         widget.readerService.removeFavorite(widget.reader, storyId);
-      }
-      else{
+      } else {
         widget.readerService.addFavorite(widget.reader, storyId);
       }
     });
   }
+
+    void tapToReadStory(String storyId) {
+        final StorySession session = widget.readerService.resumeStory(widget.reader, storyId);
+        context.push('/story', extra :session);
+    }
 
   @override
   Widget build(BuildContext context) {
@@ -111,14 +122,25 @@ class _LibraryscreenState extends State<Libraryscreen> {
             itemCount: widget.libraryService.library.stories.length,
             itemBuilder: (context, index) {
               final story = widget.libraryService.library.stories[index];
-              final isFavorite = widget.reader.favoriteStoryIds.contains(story.id);
-              return StoryTile(story: story, isFavorite: isFavorite, onToggleFavorite: (){
-                onHeartTapped(isFavorite, story.id);
-              },);
+              final isFavorite = widget.reader.favoriteStoryIds.contains(
+                story.id,
+              );
+              return StoryTile(
+                story: story,
+                isFavorite: isFavorite,
+                onToggleFavorite: () {
+                  onHeartTapped(isFavorite, story.id);
+                },
+                onTap: (){
+                  tapToReadStory(story.id);
+                } ,
+              );
             },
           ),
         ],
       ),
     );
   }
+
+
 }
