@@ -26,10 +26,12 @@ class StoryTile extends StatelessWidget {
               flex: 2,
               child: Container(
                 width: double.infinity,
-                decoration: BoxDecoration(
-                  color: const Color.fromARGB(255, 255, 242, 203),
+                child: Image.asset(
+                  story.imagePath,
+                  width: double.infinity,
+                  height: double.infinity,
+                  fit: BoxFit.cover,
                 ),
-                child: Center(child: Text("Picture of the story")),
               ),
             ),
             Expanded(

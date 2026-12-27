@@ -58,7 +58,7 @@ List<InteractiveStory> sampleStories() => [
             text: 'The bridge groans but holds. On the far side you find the '
                 'road, and it leads straight home.',
           ),
-        ],
+        ], imagePath: 'assets/images/image1.png',
       ),
       InteractiveStory(
         id: 'train',
@@ -98,7 +98,7 @@ List<InteractiveStory> sampleStories() => [
             text: 'The rhythm of the wheels puts you to sleep. You wake in '
                 'your own bed with a ticket in your hand.',
           ),
-        ],
+        ], imagePath: 'assets/images/image2.png',
       ),
       InteractiveStory(
         id: 'dragon',
@@ -130,7 +130,7 @@ List<InteractiveStory> sampleStories() => [
             text: 'The dragon is a light sleeper. You are very warm for a '
                 'moment, and then there is only smoke.',
           ),
-        ],
+        ], imagePath: 'assets/images/image3.png',
       ),
     ];
 
