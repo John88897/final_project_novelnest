@@ -54,7 +54,6 @@ class _FavoritesscreenState extends State<Readinghistoryscreen> {
   @override
   Widget build(BuildContext context) {
     final sessions = widget.reader.sessions.values.toList();
-    String storyId;
 
     return Padding(
       padding: const EdgeInsets.all(8.0),

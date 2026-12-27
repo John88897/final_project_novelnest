@@ -54,7 +54,6 @@ class _FavoritesscreenState extends State<Favoritesscreen> {
 
   @override
   Widget build(BuildContext context) {
-    String storyId;
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: ListView(
