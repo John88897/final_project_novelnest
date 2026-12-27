@@ -129,14 +129,7 @@ class _LibraryscreenState extends State<Libraryscreen> {
 
                       onTap: () {
                         controller.closeView(result.title);
-                        setState(() {
-                          storyId = result.id;
-                          final session = widget.readerService.resumeStory(
-                            widget.reader,
-                            storyId,
-                          );
-                          context.push("/story", extra: session);
-                        });
+                        tapToReadStory(result.id);
                       },
                     ),
                   )

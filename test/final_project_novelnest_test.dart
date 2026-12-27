@@ -31,7 +31,7 @@ void main() {
       ),
       StorySection(id: 'good', text: 'Treasure! The end.'),
       StorySection(id: 'bad', text: 'Boring. The end.'),
-    ],
+    ], imagePath: '',
   );
 
   InteractiveStory brokenStory() => InteractiveStory(
@@ -44,7 +44,7 @@ void main() {
         text: 'Opps.',
         choices: const [Choice('Go', 'ghost')],
       ),
-    ],
+    ], imagePath: '',
   );
   setUp(() {
     libraryService = LibraryService(
@@ -54,7 +54,7 @@ void main() {
           id: 's2',
           title: 'Haunted House',
           startSectionId: 'a',
-          sections: [StorySection(id: 'a', text: 'Boo. The end')],
+          sections: [StorySection(id: 'a', text: 'Boo. The end')], imagePath: '',
         ),
       ]),
     );
@@ -138,7 +138,7 @@ void main() {
           id: 'other',
           title: 'Other',
           startSectionId: 'a',
-          sections: [StorySection(id: 'a', text: 'x')],
+          sections: [StorySection(id: 'a', text: 'x')], imagePath: '',
         ),
       );
       expect(
