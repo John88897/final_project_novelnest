@@ -11,7 +11,7 @@ class FavoriteButton extends StatelessWidget {
     return IconButton(
       onPressed : onToggleFavorite,
       icon: Icon(isFavorite? Icons.favorite : Icons.favorite_border,),
-      color: isFavorite? Colors.red : Colors.blueGrey,
+      color: isFavorite? Colors.red : Colors.grey,
     );
   }
 }
