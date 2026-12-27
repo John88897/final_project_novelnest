@@ -4,6 +4,7 @@ import 'package:final_project_novelnest/service/exceptions.dart';
 import 'package:final_project_novelnest/service/story_service.dart';
 import 'package:final_project_novelnest/ui/widget/appButton.dart';
 import 'package:final_project_novelnest/ui/widget/messageView.dart';
+import 'package:final_project_novelnest/ui/widget/sectionTextView.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -84,15 +85,12 @@ class _StoryreaderscreenState extends State<Storyreaderscreen> {
       );
     }
     return Scaffold(
-      appBar: AppBar(title: Text(session.story.title),),
+      appBar: AppBar(title: Text(session.story.title),backgroundColor: const Color.fromARGB(255, 162, 196, 255),),
       body: ListView(padding: const EdgeInsets.all(24),
       children: [
         Text('Step ${session.path.length}'),
         const SizedBox(height: 12,),
-        Text(
-          session.currentSection.text,
-          style: const TextStyle(fontSize: 18, height: 16),
-        ),
+        Sectiontextview(text: session.currentSection.text),
         const SizedBox(height: 32,),
         Appbutton(label: 'Make a choice', onPressed:  showChoice)
       ],),
