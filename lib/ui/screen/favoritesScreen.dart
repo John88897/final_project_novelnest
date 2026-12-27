@@ -102,14 +102,7 @@ class _FavoritesscreenState extends State<Favoritesscreen> {
 
                       onTap: () {
                         controller.closeView(result.title);
-                        setState(() {
-                          storyId = result.id;
-                          final session = widget.readerService.resumeStory(
-                            widget.reader,
-                            storyId,
-                          );
-                          context.push("/story", extra: session);
-                        });
+                        tapToReadStory(result.id);
                       },
                     ),
                   )

@@ -84,33 +84,21 @@ class _FavoritesscreenState extends State<Readinghistoryscreen> {
             ),
 
             suggestionsBuilder: (context, controller) {
-              final results = widget.readerService.libraryService.search(
-                controller.text,
-              );
+              final results = sessions.where((session) {
+                return session.story.title.toLowerCase().contains(
+                  controller.text,
+                );
+              }).toList();
 
-              final favoriteResult = results
-                  .where(
-                    (results) =>
-                        widget.reader.favoriteStoryIds.contains(results.id),
-                  )
-                  .toList();
-
-              return favoriteResult
+              return results
                   .map(
                     (result) => ListTile(
                       leading: Icon(Icons.book),
-                      title: Text(result.title),
+                      title: Text(result.story.title),
 
                       onTap: () {
-                        controller.closeView(result.title);
-                        setState(() {
-                          storyId = result.id;
-                          final session = widget.readerService.resumeStory(
-                            widget.reader,
-                            storyId,
-                          );
-                          context.push("/story", extra: session);
-                        });
+                        controller.closeView(result.story.title);
+                        tapToReadStory(result.story.id);
                       },
                     ),
                   )
@@ -120,7 +108,6 @@ class _FavoritesscreenState extends State<Readinghistoryscreen> {
 
           SizedBox(height: 20),
 
-        
           sessions.isEmpty
               ? const Padding(
                   padding: EdgeInsets.only(top: 80),
