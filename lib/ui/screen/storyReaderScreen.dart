@@ -28,7 +28,7 @@ class _StoryreaderscreenState extends State<Storyreaderscreen> {
       return;
     }
     if (widget.session.isComplete) {
-      context.pushReplacement('/ending', extra: widget.session);
+      context.push('/ending', extra: widget.session);
     } else {
       setState(() {});
     }
